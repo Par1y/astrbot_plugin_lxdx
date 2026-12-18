@@ -2,6 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <title>单曲成绩</title>
     <link
       href="https://fontsapi.zeoseven.com/413/main/result.css"
       onload="this.rel = 'stylesheet'"
@@ -13,8 +14,7 @@
       ><link
         rel="stylesheet"
         href="https://fontsapi.zeoseven.com/413/main/result.css"
-      />
-    </noscript>
+    /></noscript>
     <link
       href="https://fontsapi.zeoseven.com/851/main/result.css"
       onload="this.rel = 'stylesheet'"
@@ -26,9 +26,23 @@
       ><link
         rel="stylesheet"
         href="https://fontsapi.zeoseven.com/851/main/result.css"
-      />
-    </noscript>
+    /></noscript>
     <style>
+
+      :root {
+        --gold: #f0a4b6;
+        --gold-deep: #e2829a;
+        --gold-soft: #fdf0f3;
+        --gold-line: #f9dce3;
+        --purple: #b47f92;
+        --purple-soft: #fbf2f5;
+        --ink: #8d6274;
+        --ink-2: #b47f92;
+        --ink-3: #d0b0bc;
+        --paper: #fffcf9;
+        --line: #f8e0e6;
+        --zebra: #fff8fa;
+      }
       * {
         margin: 0;
         padding: 0;
@@ -37,228 +51,403 @@
       html,
       body {
         width: 100vw;
-        height: 100vh;
+        min-height: 100vh;
       }
       body {
-        font-family: "KURIYAMAKOUCHIFONT_N", "PingFang SC", "Microsoft YaHei", sans-serif;
-        font-weight: normal;
-        background: #f0f0f0;
-        padding: 1.5%;
+        font-family: "KURIYAMAKOUCHIFONT_N", "PingFang SC", "Microsoft YaHei",
+          sans-serif;
+        color: var(--ink);
+        background-color: #fdeef2;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='4' cy='4' r='1.7' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='19' cy='19' r='1.7' fill='%23f0a4b6' fill-opacity='0.28'/%3E%3C/svg%3E");
+        background-size: 30px 30px;
+        padding: 2.2vw;
         display: flex;
       }
-      .card {
-        background: #fff;
-        border-radius: 14px;
-        padding: 2.5%;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      .panel {
+        flex: 1;
+        min-width: 0;
+        background: var(--paper);
+        border: 2px solid var(--line);
+        border-radius: 28px;
+        padding: 3vw;
+        box-shadow: 0 12px 32px rgba(214, 150, 170, 0.18);
         display: flex;
         flex-direction: column;
-        flex: 1;
-        gap: 2%;
+        gap: 2vw;
         overflow: hidden;
+      }
+      .footer {
+        text-align: center;
+        font-size: 1.5vw;
+        color: var(--ink-3);
+        letter-spacing: 0.04em;
+        padding-top: 1.2vw;
+        border-top: 2px dotted var(--line);
+        flex-shrink: 0;
       }
       .song-header {
         display: flex;
-        align-items: flex-start;
-        gap: 3%;
-        padding-bottom: 1.5%;
-        border-bottom: 2px solid #e6b422;
+        align-items: center;
+        gap: 2.6vw;
+        padding-bottom: 1.8vw;
+        border-bottom: 2px dotted var(--gold-line);
         flex-shrink: 0;
       }
-      .jacket {
-        width: 20%;
-        aspect-ratio: 1;
-        flex-shrink: 0;
-        border: 1px solid #ddd;
-        object-fit: cover;
-        background: #f5f5f5;
-        border-radius: 8px;
-      }
+      .jacket,
       .jacket-placeholder {
-        width: 20%;
+        width: 17%;
         aspect-ratio: 1;
         flex-shrink: 0;
-        border-radius: 8px;
-        border: 1px solid #ddd;
-        background: #f5f5f5;
+        border-radius: 20px;
+        object-fit: cover;
+        background: var(--zebra);
+        border: 2px solid var(--gold-line);
+        box-shadow: 0 6px 16px rgba(230, 180, 34, 0.18);
       }
       .song-meta {
         flex: 1;
         min-width: 0;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        gap: 1vw;
       }
       .song-title {
-        flex-shrink: 0;
-        font-size: {{ 5.5 if song.title|length <= 8 else 4.2 if song.title|length <= 16 else 3.2 }}vw;
-        font-weight: bold;
-        color: #e6b422;
-        text-align: right;
-        margin-bottom: 2%;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
         font-family: "Reggae One";
+        font-size: {{ 5 if song.title|length <= 8 else 3.9 if song.title|length <= 16 else 3 }}vw;
+        line-height: 1.3;
+        color: var(--gold);
+        text-align: right;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .player-info {
         display: flex;
-        gap: 3%;
-        justify-content: flex-end;
-        padding: 1% 0;
-      }
-      .player-info-item {
-        font-size: 1.8vw;
-        color: #000;
-        display: flex;
         align-items: center;
-        gap: 0.5vw;
+        justify-content: flex-end;
+        gap: 1.2vw;
       }
-      .player-info-item .label {
-        color: #666;
-        font-size: 1.5vw;
+      .player-chip {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6vw;
+        padding: 0.4vw 1.3vw;
+        background: var(--zebra);
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        font-size: 1.6vw;
       }
-      .player-info-item .value {
+      .player-chip .label {
+        color: var(--ink-3);
+        font-size: 1.3vw;
+      }
+      .player-chip .value {
         font-weight: bold;
-        color: #e6b422;
+        color: var(--gold-deep);
       }
-      .icon-avatar {
-        height: 5vw;
-        width: 5vw;
-        border-radius: 6px;
-        border: 2px solid #e6b422;
+      .icon-avatar,
+      .character-avatar {
+        width: 6vw;
+        height: 6vw;
+        flex-shrink: 0;
+        border-radius: 16px;
+        border: 2px solid var(--gold-line);
         object-fit: cover;
-        background: #f5f5f5;
-        margin-left: auto;
+        background: var(--zebra);
       }
       .scores-container {
         flex: 1;
+        min-height: 0;
         display: flex;
-        flex-direction: row;
-        gap: 2%;
-        padding: 1% 0;
+        gap: 1.8vw;
         align-items: stretch;
       }
       .score-card {
         position: relative;
-        background: #fafafa;
-        border-radius: 10px;
-        padding: 2%;
         flex: 1;
-        max-width: calc(33.33% - 1.33%);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        max-width: calc(33.33% - 1.2vw);
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        padding: 2vw 1.8vw;
+        box-shadow: 0 4px 14px rgba(214, 150, 170, 0.10);
         display: flex;
         flex-direction: column;
-        gap: 1.5%;
+        gap: 1.4vw;
       }
       .score-card-header {
         display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6vw;
+        padding-bottom: 1.2vw;
+        border-bottom: 2px dotted var(--gold-line);
+      }
+      .head-left {
+        display: flex;
         align-items: center;
-        justify-content: space-between;
-        padding-bottom: 1.5%;
-        border-bottom: 2px solid #e6b422;
+        gap: 0.8vw;
+        min-width: 0;
       }
       .difficulty-badge {
-        font-size: 2vw;
+        font-size: 1.9vw;
         font-weight: bold;
-        padding: 0.5% 2%;
-        border-radius: 6px;
+        padding: 0.4vw 1.4vw;
+        border-radius: 999px;
+        white-space: nowrap;
       }
       .type-badge {
-        font-size: 1.5vw;
-        padding: 0.3% 1.5%;
-        border-radius: 4px;
+        font-size: 1.4vw;
+        padding: 0.3vw 1.1vw;
+        border-radius: 999px;
         font-weight: bold;
-        margin-left: 1%;
       }
       .badges {
-        position: absolute;
-        top: 2%;
-        right: 2%;
         display: flex;
-        gap: 0.5%;
-        flex-direction: column;
-        align-items: flex-end;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5vw;
+        min-height: 2.5vw;
+      }
+      .score-item.wide {
+        grid-column: 1 / -1;
       }
       .badge {
         font-size: 1.2vw;
-        padding: 0.3% 1%;
-        border-radius: 4px;
+        height: 2.5vw;
+        padding: 0 1vw;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
         font-weight: bold;
-        background: rgba(255, 255, 255, 0.9);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        background: #fff;
+        border: 1.5px solid var(--line);
       }
       .score-content {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 2.5% 2%;
-        padding: 1% 0;
+        gap: 1.1vw;
+        align-content: start;
       }
       .score-item {
         display: flex;
         flex-direction: column;
-        gap: 0.5%;
+        gap: 0.3vw;
+        padding: 0.8vw 1.1vw;
+        background: var(--zebra);
+        border-radius: 14px;
+        min-width: 0;
       }
       .score-item .label {
-        font-size: 1.3vw;
-        color: #666;
-        line-height: 1.6;
+        font-size: 1.25vw;
+        color: var(--ink-3);
       }
       .score-item .value {
         font-size: 1.8vw;
         font-weight: bold;
-        color: #000;
-        line-height: 1.6;
-        padding-left: 0.5vw;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
       }
-      .diff-basic {
-        color: #1b9e4b;
-        background: rgba(27, 158, 75, 0.1);
+
+
+      /* ===== C 版配色（纯色，无渐变）===== */
+      .section-title {
+        background: #fff4e8;
+        border-color: #f7d8df;
+        color: #8d6274;
       }
-      .diff-advanced {
-        color: #d4a017;
-        background: rgba(212, 160, 23, 0.1);
+      .section-title::before {
+        color: #f0a4b6;
       }
-      .diff-expert {
-        color: #d63350;
-        background: rgba(214, 51, 80, 0.1);
+      .chip {
+        color: #b47f92;
+        background: #fbf2f5;
+        border-color: #f7d8df;
       }
-      .diff-master {
-        color: #7b4bb8;
-        background: rgba(123, 75, 184, 0.1);
+      .chip-gold {
+        color: #e2829a;
+        background: #fdf0f3;
+        border-color: #f9dce3;
       }
-      .diff-remaster {
-        color: #a44fd4;
-        background: rgba(164, 79, 212, 0.1);
+      .card-no {
+        background: #b47f92;
       }
-      .type-std {
-        background: #d4edda;
-        color: #1b9e4b;
+      .record-ph {
+        background: #f0a4b6;
+        color: #fff;
       }
-      .type-dx {
-        background: #fff3cd;
-        color: #b8860e;
+      .player-name,
+      .song-title {
+        color: #e2829a;
       }
-      .fc-fc { color: #32cd32; }
-      .fc-fcp { color: #00bfff; }
-      .fc-ap { color: #ffd700; }
-      .fc-app { color: #ff69b4; }
-      .fs-fs { color: #9370db; }
-      .fs-fsp { color: #ba55d3; }
-      .fs-fsd { color: #da70d6; }
-      .fs-fsdp { color: #ee82ee; }
+      .player-rating,
+      .player-rating b {
+        color: #b47f92;
+      }
+      /* 难度 / 类型 / 通关 / FC 标签：统一浅粉底 + 深粉字 */
+      .card-diff,
+      .card-diff.basic,
+      .card-diff.advanced,
+      .card-diff.expert,
+      .card-diff.master,
+      .card-diff.remaster,
+      .card-diff.ultima,
+      .card-diff.worlds-end,
+      .difficulty-badge,
+      .difficulty-badge.diff-basic,
+      .difficulty-badge.diff-advanced,
+      .difficulty-badge.diff-expert,
+      .difficulty-badge.diff-master,
+      .difficulty-badge.diff-remaster,
+      .difficulty-badge.diff-ultima,
+      .difficulty-badge.diff-worlds-end,
+      .type-badge,
+      .type-std,
+      .type-dx,
+      .diff-type,
+      .clear-tag,
+      .fc-tag,
+      .clr-hard,
+      .clr-clear,
+      .clr-absolute,
+      .clr-catastrophy,
+      .clr-brave,
+      .clr-failed,
+      .fc-alljusticecritical,
+      .fc-alljustice,
+      .fc-fullcombo,
+      .fc-fullchain,
+      .fc-fullchain2 {
+        background: #fde4e9;
+        color: #d0687f;
+      }
+      /* 徽章：白底 + 深粉字 */
+      .badge.fc-fc,
+      .badge.fc-fcp,
+      .badge.fc-ap,
+      .badge.fc-app,
+      .badge.fc-alljustice,
+      .badge.fc-alljusticecritical,
+      .badge.fc-fullcombo,
+      .badge.fc-fullchain,
+      .badge.fc-fullchain2,
+      .badge.fs-fs,
+      .badge.fs-fsp,
+      .badge.fs-fsd,
+      .badge.fs-fsdp {
+        background: #fff;
+        color: #e2829a;
+      }
+      /* 评级 / 通关文字：统一深粉 */
+      .rank,
+      .rank-ap-plus,
+      .rank-ap,
+      .rank-sss-plus,
+      .rank-sss,
+      .rank-ss-plus,
+      .rank-ss,
+      .rank-s-plus,
+      .rank-s,
+      .rank-aaa,
+      .rank-aa,
+      .rank-a,
+      .rank-bbb,
+      .rank-bb,
+      .rank-b,
+      .rank-c,
+      .rank-d,
+      .rank-sssp,
+      .rank-ssp,
+      .rank-sp,
+      .value.rank-sssp,
+      .value.rank-ssp,
+      .value.rank-sss,
+      .value.rank-ss,
+      .value.rank-sp,
+      .value.rank-s,
+      .value.rank-bbb,
+      .value.rank-aaa,
+      .value.rank-aa,
+      .value.rank-a,
+      .value.rank-bb,
+      .value.rank-b,
+      .value.rank-c,
+      .value.rank-d,
+      .value.clear-clear,
+      .value.clear-hard,
+      .value.clear-brave,
+      .value.clear-absolute,
+      .value.clear-catastrophy {
+        color: #e2829a;
+      }
+      .value.clear-failed {
+        color: #d0b0bc;
+      }
+
+      /* ===== 文字排版 ===== */
+      body {
+        letter-spacing: 0.02em;
+        line-height: 1.5;
+        font-weight: 500;
+      }
+      .card-title,
+      .song-title,
+      .player-name,
+      .header h1,
+      .cmd-name {
+        letter-spacing: 0.01em;
+        word-spacing: 0.06em;
+      }
+      .card-achievement,
+      .card-score,
+      .score-item .value,
+      .diff-lv-value,
+      .level-value {
+        letter-spacing: 0;
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: "tnum" 1;
+      }
+      .card-dx,
+      .card-level,
+      .card-rating,
+      .card-time,
+      .player-code,
+      .song-info-item .value {
+        letter-spacing: 0.01em;
+        word-spacing: 0.06em;
+      }
+      .rank,
+      .badge,
+      .clear-tag,
+      .fc-tag,
+      .type-badge,
+      .difficulty-badge,
+      .diff-type,
+      .chip,
+      .section-title {
+        letter-spacing: 0.05em;
+        font-weight: 700;
+      }
+      .card-diff {
+        letter-spacing: 0.02em;
+        font-weight: 700;
+      }
+      .card-line,
+      .card-line-info,
+      .song-info-item,
+      .cmd-desc {
+        font-weight: 500;
+      }
       .footer {
-        text-align: center;
-        font-size: 1.8vw;
-        color: #aaa;
-        padding-top: 1.5%;
-        border-top: 1px solid #eee;
-        flex-shrink: 0;
+        letter-spacing: 0.08em;
       }
     </style>
   </head>
   <body>
-    <div class="card">
+    <div class="panel">
       <div class="song-header">
         {% if jacket_data_uri %}<img
           class="jacket"
@@ -270,11 +459,11 @@
         <div class="song-meta">
           <div class="song-title">{{ song.title }}</div>
           <div class="player-info">
-            <div class="player-info-item">
+            <div class="player-chip">
               <span class="label">玩家</span>
               <span class="value">{{ player.name }}</span>
             </div>
-            <div class="player-info-item">
+            <div class="player-chip">
               <span class="label">Rating</span>
               <span class="value">{{ player.rating }}</span>
             </div>
@@ -288,27 +477,29 @@
       <div class="scores-container">
         {% for score in scores %}
         <div class="score-card">
-          <div class="badges">
-            {% if score.fc %}
-            <span class="badge fc-{{ score.fc|lower }}"
-              >{{ score.fc|upper }}</span
-            >
-            {% endif %} {% if score.fs %}
-            <span class="badge fs-{{ score.fs|lower }}"
-              >{{ score.fs|upper }}</span
-            >
-            {% endif %} {% if score.dx_star > 0 %}
-            <span class="badge">{{ "★" * score.dx_star }}</span>
-            {% endif %}
-          </div>
           <div class="score-card-header">
-            <div>
+            <div class="head-left">
               <span class="difficulty-badge diff-{{ score.difficulty_class }}">
                 {{ score.difficulty_name }} {{ score.level }}
               </span>
-              <span class="type-badge type-{{ score.type }}">
+              <span
+                class="type-badge {{ 'type-dx' if score.type == 'dx' else 'type-std' }}"
+              >
                 {{ "DX" if score.type == "dx" else "STD" }}
               </span>
+            </div>
+            <div class="badges">
+              {% if score.fc %}
+              <span class="badge fc-{{ score.fc|lower }}"
+                >{{ score.fc|upper }}</span
+              >
+              {% endif %} {% if score.fs %}
+              <span class="badge fs-{{ score.fs|lower }}"
+                >{{ score.fs|upper }}</span
+              >
+              {% endif %} {% if score.dx_star > 0 %}
+              <span class="badge">{{ "★" * score.dx_star }}</span>
+              {% endif %}
             </div>
           </div>
           <div class="score-content">
@@ -323,14 +514,14 @@
               <span class="value">{{ score.rate|upper }}</span>
             </div>
             <div class="score-item">
-              <span class="label">DX分数</span>
+              <span class="label">DX 分数</span>
               <span class="value">{{ score.dx_score }}</span>
             </div>
             <div class="score-item">
               <span class="label">DX Rating</span>
               <span class="value">{{ score.dx_rating|int }}</span>
             </div>
-            <div class="score-item">
+            <div class="score-item wide">
               <span class="label">游玩时间</span>
               <span class="value">{{ score.play_time }}</span>
             </div>
