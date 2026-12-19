@@ -13,7 +13,7 @@
 
 [![Stars](https://img.shields.io/github/stars/Par1y/astrbot_plugin_lxdx)](https://github.com/Par1y/astrbot_plugin_lxdx/stargazers)
 [![Forks](https://img.shields.io/github/forks/Par1y/astrbot_plugin_lxdx)](https://github.com/Par1y/astrbot_plugin_lxdx/forks)
-[![Issues](https://img.shields.io/github/issues/Par1y/astrbot_plugin_lxdx)](https://github.com/Par1y/astrbot_plugin_lxdx/issues)
+[![Issues](https://img.shields.io/github/issues/Par1y/astrbot_plfff87ac0623d0e88a849ddbe20567b9c_720.pngugin_lxdx)](https://github.com/Par1y/astrbot_plugin_lxdx/issues)
 
 [功能](#功能) · [安装 & 配置](#安装--配置) · [FAQ](#faq) · [鸣谢](#鸣谢)
 
@@ -21,9 +21,9 @@
 
 ---
 
-| ![](preview/2812e335efd63841a0231bce9d645572.png) | ![](preview/fff87ac0623d0e88a849ddbe20567b9c_720.png) |
-| ------------------------------------------------- | ----------------------------------------------------- |
-| ![](preview/f2f8d74d614ea043dcd63aa7954ba540.png) | ![](preview/dfc600cdde43398da6e7c57cea33a030.png)     |
+| ![](preview/mai_song_preview.png) | ![](preview/mai_score_preview.png) |
+| --------------------------------- | ---------------------------------- |
+| ![](preview/mai_b50_preview.png)  | ![](preview/chu_b50_preview.png)   |
 
 ## 功能
 
