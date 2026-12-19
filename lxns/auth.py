@@ -14,7 +14,7 @@ import time
 import urllib.parse
 from dataclasses import dataclass
 
-from .models import TokenInfo
+from .models import TokenInfo, LxnsError
 
 
 @dataclass
@@ -87,6 +87,41 @@ class LxnsAuth:
     def is_token_expired(t: TokenInfo) -> bool:
         """检查 Token 是否已过期（提前 30 秒视为过期，留出刷新余量）。"""
         return time.time() >= t.expires_at - 30
+
+    @staticmethod
+    def extract_token_data(resp) -> dict:
+        """从 Token 接口响应中提取令牌字段。
+
+        OAuth 2.0 标准字段位于响应顶层，优先读取顶层；为兼容旧版服务端仍返回的
+        data 包装（已废弃，未来版本将移除）保留回退。
+        """
+        if not isinstance(resp, dict):
+            raise LxnsError("服务器返回了异常的数据格式")
+        d = resp if "access_token" in resp else resp.get("data")
+        if not isinstance(d, dict):
+            raise LxnsError("服务器返回了异常的数据格式")
+        for k in ("access_token", "refresh_token"):
+            if k not in d:
+                raise LxnsError(f"服务器响应缺少必要字段: {k}")
+        return d
+
+    @staticmethod
+    def format_error(code: int, body) -> str:
+        """将 HTTP 状态码与错误响应格式化为人类可读信息。
+
+        支持 OAuth 2.0 标准错误格式 {"error", "error_description"}
+        以及旧版 {"message"}。
+        """
+        if isinstance(body, dict):
+            err = body.get("error") or ""
+            desc = body.get("error_description") or ""
+            if err and desc:
+                m = f"{err}: {desc}"
+            else:
+                m = desc or err or body.get("message") or ""
+            if m:
+                return f"[{code}] {m}"
+        return f"HTTP {code}"
 
     @staticmethod
     def make_token_info(

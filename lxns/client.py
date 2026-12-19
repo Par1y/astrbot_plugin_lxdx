@@ -91,23 +91,13 @@ class LxnsClient:
 
     @staticmethod
     def _extract_token_data(resp: dict) -> dict:
-        """从 Token 接口响应中提取 data 字段，校验必要字段存在。"""
-        d = resp.get("data", resp)
-        if not isinstance(d, dict):
-            raise LxnsError("服务器返回了异常的数据格式")
-        for k in ("access_token", "refresh_token"):
-            if k not in d:
-                raise LxnsError(f"服务器响应缺少必要字段: {k}")
-        return d
+        """从 Token 接口响应中提取令牌字段（优先顶层，回退旧版 data 包装）。"""
+        return LxnsAuth.extract_token_data(resp)
 
     @staticmethod
     def _http_error_msg(code: int, body) -> str:
         """将 HTTP 状态码和响应体格式化为人类可读的错误信息。"""
-        if isinstance(body, dict):
-            m = body.get("message", body.get("error", ""))
-            if m:
-                return f"[{code}] {m}"
-        return f"HTTP {code}"
+        return LxnsAuth.format_error(code, body)
 
     async def exchange_code(self, code: str, code_verifier: str) -> TokenInfo:
         """用 OAuth 授权码交换 Token（PKCE 流程第三步）。支持 5xx 和网络超时重试。"""
@@ -154,9 +144,16 @@ class LxnsClient:
                     if r.status_code >= 500 and i < self.MAX_RETRIES:
                         continue
                     if r.status_code in (400, 401):
+                        try:
+                            b = r.json()
+                        except Exception:
+                            b = r.text
                         if uid:
                             self._auth.remove_tokens(uid)
-                        raise AuthExpiredError("登录已过期，请重新授权 /lxdx login")
+                        detail = self._http_error_msg(r.status_code, b)
+                        raise AuthExpiredError(
+                            f"登录已过期，请重新授权 /lxdx login（{detail}）"
+                        )
                     if r.status_code >= 400:
                         try:
                             b = r.json()

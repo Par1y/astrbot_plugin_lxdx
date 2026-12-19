@@ -117,16 +117,20 @@ class ChunithmClient:
                     r = await c.post(LxnsAuth.TOKEN_URL, json=pl)
                     if r.status_code >= 500 and i < self.MAX_RETRIES:
                         continue
-                    if r.status_code in (400, 401):
-                        if uid:
-                            self._auth.remove_tokens(uid)
-                        raise AuthExpiredError("登录已过期，请重新授权 /lxchu login")
                     if r.status_code >= 400:
+                        try:
+                            b = r.json()
+                        except Exception:
+                            b = r.text
                         if uid:
                             self._auth.remove_tokens(uid)
-                        raise AuthExpiredError(f"刷新令牌失败: [{r.status_code}]")
-                    d = r.json()
-                    td = d.get("data", d)
+                        detail = LxnsAuth.format_error(r.status_code, b)
+                        if r.status_code in (400, 401):
+                            raise AuthExpiredError(
+                                f"登录已过期，请重新授权 /lxchu login（{detail}）"
+                            )
+                        raise AuthExpiredError(f"刷新令牌失败: {detail}")
+                    td = LxnsAuth.extract_token_data(r.json())
                     return LxnsAuth.make_token_info(
                         td["access_token"],
                         td["refresh_token"],
