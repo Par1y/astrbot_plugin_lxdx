@@ -30,6 +30,12 @@
     "type": "float",
     "default": 1.0
   },
+  "asset_download_timeout": {
+    "description": "资源下载超时（秒）",
+    "hint": "下载曲绘、角色立绘、图标等静态资源的超时时间（秒）；批量获取曲绘时也作为整批等待上限，超时项将回退为占位图",
+    "type": "float",
+    "default": 30.0
+  },
   "clear_kv_on_terminate": {
     "description": "停用时清除登录数据",
     "hint": "插件停用/重载时删除所有用户的 OAuth Token 与好友码绑定（含历史数据）；默认保留",

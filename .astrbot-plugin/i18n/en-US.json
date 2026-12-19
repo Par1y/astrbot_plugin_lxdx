@@ -25,6 +25,10 @@
       "description": "Global Request Interval (seconds)",
       "hint": "Minimum interval between all LXNS API requests to prevent too high request rate; 0 disables it"
     },
+    "asset_download_timeout": {
+      "description": "Asset Download Timeout (seconds)",
+      "hint": "Timeout in seconds for downloading static assets such as jackets, character art, and icons; also the overall wait limit for batch jacket downloads, timed-out items fall back to placeholders"
+    },
     "clear_kv_on_terminate": {
       "description": "Clear Login Data on Terminate",
       "hint": "Delete all users' OAuth tokens and friend-code bindings (including historical data) when the plugin is unloaded or reloaded; kept by default"

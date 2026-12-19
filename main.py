@@ -56,10 +56,16 @@ class LxdxPlugin(Star):
         self._debug = c.get("debug", False)
         self._clear_kv = bool(c.get("clear_kv_on_terminate", False))
         self._llm_send_image = bool(c.get("llm_tool_send_image", True))
+        try:
+            download_timeout = max(1.0, float(c.get("asset_download_timeout", 30.0)))
+        except (TypeError, ValueError):
+            download_timeout = 30.0
         self._st = StorageManager(self, dp, debug=self._debug)
         self._sdb = SongDatabase(self._st.cache_dir)
         self._chu_sdb = ChuSongDatabase(self._st.cache_dir)
-        self._am = AssetManager(self._st.assets_dir, debug=self._debug)
+        self._am = AssetManager(
+            self._st.assets_dir, debug=self._debug, timeout=download_timeout
+        )
 
         self._auth = LxnsAuth(c.get("client_id", ""))
         self._ru = c.get("redirect_uri", "")
@@ -84,8 +90,6 @@ class LxdxPlugin(Star):
             on_token_refresh=self._persist_token,
             rate_limiter=self._limiter,
         )
-        self._am = AssetManager(self._st.assets_dir, debug=self._debug)
-
         self._tdir = Path(__file__).parent / "templates"
         self._jinja_env = jinja2.Environment(
             loader=jinja2.FileSystemLoader(self._tdir),

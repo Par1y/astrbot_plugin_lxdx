@@ -27,11 +27,13 @@ def _is_valid_png(data: bytes) -> bool:
 class AssetManager:
     """管理 jacket 封面本地缓存下载。下载的图片存放于 assets_dir/jacket_{id}.png。"""
 
-    def __init__(self, assets_dir: str, debug: bool = False):
+    def __init__(self, assets_dir: str, debug: bool = False, timeout: float = 30.0):
+        """timeout: 单次资源下载及批量曲绘等待的超时时间（秒）。"""
         self._dir = Path(assets_dir)
         self._dir.mkdir(parents=True, exist_ok=True)
         self._sem = asyncio.Semaphore(3)
         self._debug = debug
+        self._timeout = timeout
 
     def _exists(self, name: str) -> bool:
         """检查本地是否已有该文件。"""
@@ -57,7 +59,7 @@ class AssetManager:
                     "User-Agent": "AstrBot-Lxdx/1.0",
                 }
                 async with httpx.AsyncClient(
-                    timeout=httpx.Timeout(30), headers=headers
+                    timeout=httpx.Timeout(self._timeout), headers=headers
                 ) as c:
                     r = await c.get(url)
                     r.raise_for_status()
@@ -135,7 +137,7 @@ class AssetManager:
         return self.serialize_to_data_uri(Path(path).name) if path else ""
 
     async def get_jacket_data_uris(
-        self, song_ids, *, chunithm: bool = False, timeout: float = 30.0
+        self, song_ids, *, chunithm: bool = False, timeout: float | None = None
     ) -> dict[int, str]:
         """批量获取曲绘 Data URI，按歌曲 ID 去重并发下载；失败或超时项返回空字符串。"""
         ids = list(dict.fromkeys(sid for sid in song_ids if sid))
@@ -154,7 +156,9 @@ class AssetManager:
         tasks = {asyncio.create_task(_one(sid)): sid for sid in ids}
         result: dict[int, str] = {sid: "" for sid in ids}
         try:
-            done, pending = await asyncio.wait(tasks, timeout=timeout)
+            done, pending = await asyncio.wait(
+                tasks, timeout=self._timeout if timeout is None else timeout
+            )
         except BaseException:
             for t in tasks:
                 t.cancel()
