@@ -86,14 +86,15 @@ class LxdxPlugin(Star):
         )
         self._am = AssetManager(self._st.assets_dir, debug=self._debug)
 
+        self._tdir = Path(__file__).parent / "templates"
         self._jinja_env = jinja2.Environment(
+            loader=jinja2.FileSystemLoader(self._tdir),
             trim_blocks=True,
             lstrip_blocks=True,
             autoescape=True,
         )
         self._pkce: dict[str, dict] = {}
         self._tmpl: dict[str, str] = {}
-        self._tdir = Path(__file__).parent / "templates"
         self._version = self._read_version()
 
         self._maimai = MaimaiHandler(self)

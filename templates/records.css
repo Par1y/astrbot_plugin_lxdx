@@ -1,0 +1,226 @@
+.player-header {
+  align-items: center;
+  justify-content: space-between;
+}
+.player-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.8vw;
+  flex-shrink: 0;
+}
+.player-right { text-align: left; }
+.avatar {
+  width: 9vw;
+  height: 9vw;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--purple-soft);
+  border: var(--stroke) solid var(--ink);
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.player-info {
+  flex: 1;
+  min-width: 0;
+}
+.player-name {
+  font-size: 4vw;
+  line-height: 1.25;
+}
+.player-rating, .player-code {
+  display: flex;
+  align-items: center;
+  gap: 1.1vw;
+  font-size: 1.7vw;
+  color: var(--pink);
+  margin-top: 0.3vw;
+}
+.player-rating b, .player-code b {
+  padding-left: 1.1vw;
+  border-left: 0.12vw solid var(--stitch);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.player-rating b {
+  font-size: 2.4vw;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vw;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+}
+.section-sub {
+  font-size: 1.5vw;
+  color: var(--ink-3);
+}
+.empty-row {
+  margin-inline: auto;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 1.8vw;
+  padding: 3vw 0;
+}
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 1.3vw 1.1vw;
+}
+.card-item {
+  display: flex;
+  width: calc(33.333% - 0.74vw);
+  min-height: 12.6vw;
+  gap: 0.65vw;
+  padding-right: 1vw;
+  background: var(--surface);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 6.3vw 1.6vw 1.6vw 6.3vw;
+  box-shadow: 0.2vw 0.25vw var(--ink);
+}
+.cap {
+  flex: 0 0 12.6vw;
+  display: grid;
+  place-items: center;
+}
+.record {
+  position: relative;
+  width: 10.8vw;
+  height: 10.8vw;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 0.45vw var(--ink), inset 0 0 0 0.55vw #66495f,
+              inset 0 0 0 1vw var(--ink), inset 0 0 0 1.1vw #66495f;
+}
+.record-jacket, .record-ph {
+  position: absolute;
+  inset: 17%;
+  width: 66%;
+  height: 66%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 0.12vw var(--paper);
+}
+.record-ph {
+  display: grid;
+  place-items: center;
+  background: var(--pink-soft);
+  color: var(--pink);
+  font-size: 2.8vw;
+  line-height: 1;
+}
+.card-no {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 3.1vw;
+  height: 3.1vw;
+  border-radius: 50%;
+  background: var(--paper);
+  border: var(--stroke) solid var(--ink);
+  color: var(--ink-2);
+  font-size: 1.45vw;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.card-no-top {
+  background: var(--pink);
+  color: var(--surface);
+}
+.record .rank {
+  position: absolute;
+  right: -0.35vw;
+  bottom: -0.25vw;
+  z-index: 1;
+  font-size: 1.5vw;
+  box-shadow: 0.12vw 0.15vw var(--ink);
+}
+.card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4vw;
+  padding: 1vw 0;
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  min-height: 4.1vw;
+  font-weight: bold;
+}
+.card-title > span {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.35vw;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+.card-title.t-xl > span { font-size: 1.9vw; }
+.card-title.t-lg > span { font-size: 1.75vw; }
+.card-title.t-md > span { font-size: 1.6vw; }
+.card-title.t-sm > span { font-size: 1.45vw; }
+.card-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4vw;
+  min-width: 0;
+}
+.card-diff {
+  font-size: 1.25vw;
+  padding: 0.18vw 0.65vw;
+  line-height: 1.4;
+}
+.card-level, .card-rating, .card-dx, .card-time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  font-size: 1.2vw;
+}
+.card-rating, .card-dx { margin-left: auto; }
+.card-rating { color: var(--purple); }
+.card-time, .card-dx {
+  font-size: 1.15vw;
+  color: var(--ink-3);
+}
+.card-score, .card-achievement {
+  color: var(--pink);
+  font-size: 2.2vw;
+  font-weight: bold;
+  line-height: 1.2;
+}
+.card-achievement i {
+  font-style: normal;
+  font-size: 1.4vw;
+  margin-left: 0.15vw;
+}
+.card-meta {
+  flex-wrap: wrap;
+  min-height: 1.9vw;
+}
+.clear-tag, .fc-tag {
+  font-size: 1.15vw;
+  padding: 0.1vw 0.6vw;
+  line-height: 1.5;
+  border-radius: 0.4vw;
+}
