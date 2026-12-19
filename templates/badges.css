@@ -1,0 +1,87 @@
+/* Keep difficulty colors local to the badge. */
+:root {
+  --diff: #d3c3d8;
+  --diff-ink: #1c1022;
+  --rank: #d4c6db;
+}
+.basic, .diff-basic { --diff: #51db94; }
+.advanced, .diff-advanced { --diff: #ffad49; }
+.expert, .diff-expert { --diff: #ff647c; }
+.master, .diff-master { --diff: #bf88ff; }
+.remaster, .diff-remaster {
+  --diff: #f6eaff;
+  --diff-ink: #7827a7;
+}
+.ultima, .diff-ultima {
+  --diff: #ff456e;
+  --diff-fill: #170b15;
+  --diff-ink: #ff6687;
+}
+.worlds-end, .diff-worlds-end { --diff: #ff86dc; }
+.card-diff, .difficulty-badge, .diff-label {
+  background: var(--diff-fill, var(--diff));
+  color: var(--diff-ink);
+  box-shadow: inset 0 0 0 var(--stroke) var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.clear-tag {
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 0.1vw var(--line);
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+.clr-hard, .clr-brave, .clear-hard, .clear-brave {
+  color: var(--pink);
+}
+.clr-absolute, .clr-catastrophy, .clear-absolute, .clear-catastrophy {
+  color: var(--purple);
+}
+.clr-failed, .clear-failed { color: var(--rose); }
+
+/* Both games use API suffixes (sssp) as well as display ranks (SSS+). */
+.rank-s, .rank-sp, .rank-s-plus { --rank: #b0baff; }
+.rank-ss, .rank-ssp, .rank-ss-plus { --rank: #dab0ff; }
+.rank-sss { --rank: #ffacda; }
+.rank-sssp, .rank-sss-plus, .rank-ap, .rank-ap-plus { --rank: #ff628e; }
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.5em;
+  min-width: 2.9em;
+  border-radius: 0.65em 0.18em;
+  border: var(--stroke) solid var(--ink);
+  background: var(--rank);
+  color: var(--ink);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.035em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.fc-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.65em;
+  border-radius: 0.35em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--pink);
+  background: #ffe5ee;
+  box-shadow: inset 0 0 0 0.1vw #f4b3ca;
+}
+.fc-tag.fc-alljustice, .fc-tag.fc-alljusticecritical {
+  background: var(--pink);
+  color: var(--paper);
+  box-shadow: none;
+}
+.fc-fullchain, .fc-fullchain2 {
+  background: var(--purple-soft);
+  color: var(--purple);
+  box-shadow: inset 0 0 0 0.1vw #d9bdeb;
+}

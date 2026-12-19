@@ -1,0 +1,142 @@
+:root {
+  --paper: #ffeaf1;
+  --surface: #fffdfd;
+  --ink: #302132;
+  --ink-2: #503445;
+  --ink-3: #755569;
+  --pink: #a51e54;
+  --pink-soft: #ffc2d6;
+  --purple: #754185;
+  --purple-soft: #f4e4fb;
+  --rose: #bc244f;
+  --stitch: #ca819c;
+  --line: #e1b5c6;
+  --stroke: max(1px, 0.16vw);
+  --shadow: 0.28vw 0.32vw 0 var(--ink);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  width: 100vw;
+  min-height: 100vh;
+}
+body {
+  display: flex;
+  padding: 1.7vw;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #ffd7e5;
+}
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.1vw;
+  padding: 3.2vw 3.6vw;
+  background: var(--paper);
+  border: 0.22vw solid var(--ink);
+  border-radius: 2vw;
+  box-shadow: inset 0 0 0 0.52vw var(--surface), var(--shadow);
+}
+.header, .player-header, .song-header {
+  position: relative;
+  display: flex;
+  gap: 2vw;
+  padding-bottom: 1.8vw;
+  border-bottom: 0.16vw dashed var(--stitch);
+}
+.player-name, .song-title, .header h1 {
+  color: var(--ink);
+  text-shadow: 0.17vw 0.2vw #ff9fc3;
+  font-weight: bold;
+}
+.card-title, .song-title, .player-name, .header h1, .cmd-name {
+  letter-spacing: 0.01em;
+  word-spacing: 0.06em;
+}
+.card-achievement, .card-score, .score-item .value, .diff-lv-value, .level-value {
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.card-dx, .card-level, .card-rating, .card-time, .player-code, .song-info-item .value {
+  letter-spacing: 0.01em;
+  word-spacing: 0.06em;
+}
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7vw;
+  color: var(--pink);
+  font-size: 2.2vw;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+.section-title::before {
+  content: "\266A";
+  color: var(--rose);
+  font-size: 1.9vw;
+}
+.chip {
+  font-size: 1.4vw;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: var(--purple);
+  background: var(--purple-soft);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 0.75vw;
+  padding: 0.35vw 1.2vw;
+}
+.chip-primary {
+  color: var(--ink);
+  background: var(--pink-soft);
+}
+/* The dashed column boundary and both ticket cuts share the same offset. */
+.cmd, .score-card, .diff-row {
+  position: relative;
+  background: var(--surface);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 1.1vw;
+  box-shadow: var(--shadow);
+}
+.cmd, .score-card {
+  display: grid;
+  grid-template-columns: var(--stub) minmax(0, 1fr);
+}
+.cmd::before, .cmd::after, .score-card::before, .score-card::after {
+  content: "";
+  position: absolute;
+  width: 2vw;
+  height: 1vw;
+  left: var(--stub);
+  transform: translateX(-50%);
+  background: var(--paper);
+  border: var(--stroke) solid var(--ink);
+}
+.cmd::before, .score-card::before {
+  top: calc(-1 * var(--stroke));
+  border-top: 0;
+  border-radius: 0 0 1vw 1vw;
+}
+.cmd::after, .score-card::after {
+  bottom: calc(-1 * var(--stroke));
+  border-bottom: 0;
+  border-radius: 1vw 1vw 0 0;
+  box-shadow: 0 0.34vw var(--paper);
+}
+.footer {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 1.3vw;
+  border-top: 0.16vw dashed var(--line);
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 1.5vw;
+  letter-spacing: 0.08em;
+}

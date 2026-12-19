@@ -28,462 +28,17 @@
         href="https://fontsapi.zeoseven.com/851/main/result.css"
     /></noscript>
     <style>
-
-      :root {
-        --gold: #f0a4b6;
-        --gold-deep: #e2829a;
-        --gold-soft: #fdf0f3;
-        --gold-line: #f9dce3;
-        --purple: #b47f92;
-        --purple-soft: #fbf2f5;
-        --ink: #8d6274;
-        --ink-2: #b47f92;
-        --ink-3: #d0b0bc;
-        --paper: #fffcf9;
-        --line: #f8e0e6;
-        --zebra: #fff8fa;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        width: 100vw;
-        min-height: 100vh;
-      }
+      {% include "theme.css" %}
+      {% include "badges.css" %}
+      {% include "song.css" %}
       body {
         font-family: "KURIYAMAKOUCHIFONT_N", "PingFang SC", "Microsoft YaHei",
           sans-serif;
-        color: var(--ink);
-        background-color: #fdeef2;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='4' cy='4' r='1.7' fill='%23ffffff' fill-opacity='0.85'/%3E%3Ccircle cx='19' cy='19' r='1.7' fill='%23f0a4b6' fill-opacity='0.28'/%3E%3C/svg%3E");
-        background-size: 30px 30px;
-        padding: 2.2vw;
-        display: flex;
-      }
-      .panel {
-        flex: 1;
-        min-width: 0;
-        background: var(--paper);
-        border: 2px solid var(--line);
-        border-radius: 28px;
-        padding: 3vw;
-        box-shadow: 0 12px 32px rgba(214, 150, 170, 0.18);
-        display: flex;
-        flex-direction: column;
-        gap: 1.8vw;
-        overflow: hidden;
-      }
-      .footer {
-        text-align: center;
-        font-size: 1.5vw;
-        color: var(--ink-3);
-        letter-spacing: 0.04em;
-        padding-top: 1.2vw;
-        border-top: 2px dotted var(--line);
-        flex-shrink: 0;
-      }
-      .song-header {
-        display: flex;
-        align-items: flex-start;
-        gap: 2.6vw;
-        padding-bottom: 1.8vw;
-        border-bottom: 2px dotted var(--gold-line);
-        flex-shrink: 0;
-      }
-      .jacket,
-      .jacket-placeholder {
-        width: 21%;
-        aspect-ratio: 1;
-        flex-shrink: 0;
-        border-radius: 20px;
-        object-fit: cover;
-        background: var(--zebra);
-        border: 2px solid var(--gold-line);
-        box-shadow: 0 6px 16px rgba(230, 180, 34, 0.18);
-      }
-      .song-meta {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 1.1vw;
-      }
-      .title-row {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 1.2vw;
-        min-width: 0;
       }
       .song-title {
-        flex: 1;
-        min-width: 0;
-        font-family: "Reggae One";
         font-size: {{ 5.2 if song.title|length <= 8 else 4 if song.title|length <= 16 else 3 }}vw;
-        line-height: 1.3;
-        color: var(--gold);
-        text-align: right;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
-      .lxns-icon {
-        width: 5vw;
-        height: 5vw;
-        flex-shrink: 0;
-        border-radius: 14px;
-        border: 2px solid #f7d8df;
-        background: #fff;
-      }
-
-      .song-info-section {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.8vw 1.4vw;
-      }
-      .song-info-item {
-        display: flex;
-        align-items: center;
-        gap: 0.8vw;
-        min-width: 0;
-        padding: 0.45vw 1.2vw;
-        background: var(--zebra);
-        border: 1.5px solid var(--line);
-        border-radius: 999px;
-        font-size: 1.7vw;
-      }
-      .song-info-item .label {
-        color: var(--ink-3);
-        font-size: 1.4vw;
-        flex-shrink: 0;
-      }
-      .song-info-item .value {
-        min-width: 0;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-      }
-      .tag-utage { font-weight: bold; }
-      .diff-header {
-        display: flex;
-        align-items: center;
-        gap: 2%;
-        padding: 0.7vw 1.6vw;
-        font-size: 1.5vw;
-        color: var(--purple);
-        background: var(--purple-soft);
-        border-radius: 999px;
-        flex-shrink: 0;
-      }
-      .diff-header span {
-        text-align: center;
-      }
-      .diff-list {
-        flex: 1 1 0;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.7vw;
-      }
-      .diff-row {
-        display: flex;
-        align-items: center;
-        gap: 2%;
-        padding: 1vw 1.6vw;
-        border-radius: 16px;
-        border: 1.5px solid var(--line);
-        background: #fff;
-        flex: 1 1 0;
-        min-height: 0;
-        max-height: {{ 12 if difficulties|length <= 2 else 8 }}vw;
-        font-size: {{ 2.1 if difficulties|length <= 3 else 1.8 if difficulties|length <= 5 else 1.5 }}vw;
-        overflow: hidden;
-      }
-      .diff-row:nth-child(even) {
-        background: var(--zebra);
-      }
-      .diff-type {
-        font-size: 1.5vw;
-        padding: 0.2vw 1vw;
-        border-radius: 999px;
-        text-align: center;
-        font-weight: bold;
-      }
-      .lh {
-        flex: 1;
-        text-align: center;
-        font-size: 1.2vw;
-        color: var(--ink-3);
-        white-space: nowrap;
-      }
-      .diff-basic { font-weight: bold; text-align: center; }
-      .diff-advanced { font-weight: bold; text-align: center; }
-      .diff-expert { font-weight: bold; text-align: center; }
-      .diff-master { font-weight: bold; text-align: center; }
-      .diff-remaster { font-weight: bold; text-align: center; }
-      .col-type,
-      .col-level,
-      .col-rating {
-        flex: 0 0 12%;
-        text-align: center;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .col-designer {
-        flex: 1 1 30%;
-        min-width: 0;
-        text-align: center;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .col-notes {
-        flex: 0 0 30%;
-        text-align: center;
-        display: flex;
-        gap: 2%;
-        justify-content: center;
-        align-items: center;
-      }
-      .diff-lv-value {
-        color: var(--ink);
-        font-variant-numeric: tabular-nums;
-      }
-      .diff-designer {
-        color: var(--ink-2);
-        font-size: 1.8vw;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
-      }
-      .diff-notes {
-        display: flex;
-        gap: 2%;
-        font-size: 1.6vw;
-        justify-content: center;
-        width: 100%;
-      }
-      .diff-notes > span {
-        flex: 1;
-        text-align: center;
-        font-variant-numeric: tabular-nums;
-      }
-
-      /* ===== C 版配色（纯色，无渐变）===== */
-      .section-title {
-        background: #fff4e8;
-        border-color: #f7d8df;
-        color: #8d6274;
-      }
-      .section-title::before {
-        color: #f0a4b6;
-      }
-      .chip {
-        color: #b47f92;
-        background: #fbf2f5;
-        border-color: #f7d8df;
-      }
-      .chip-gold {
-        color: #e2829a;
-        background: #fdf0f3;
-        border-color: #f9dce3;
-      }
-      .card-no {
-        background: #b47f92;
-      }
-      .record-ph {
-        background: #f0a4b6;
-        color: #fff;
-      }
-      .player-name,
-      .song-title {
-        color: #e2829a;
-      }
-      .player-rating,
-      .player-rating b {
-        color: #b47f92;
-      }
-      /* 难度名 / 物量：统一深粉与次要色 */
-      .diff-basic,
-      .diff-advanced,
-      .diff-expert,
-      .diff-master,
-      .diff-remaster,
-      .diff-ultima,
-      .diff-worlds-end,
-      .tag-utage {
-        color: #e2829a;
-      }
-      .note-tap,
-      .note-hold,
-      .note-slide,
-      .note-touch,
-      .note-break,
-      .note-air,
-      .note-flick {
-        color: #b47f92;
-      }
-      /* 难度 / 类型 / 通关 / FC 标签：统一浅粉底 + 深粉字 */
-      .card-diff,
-      .card-diff.basic,
-      .card-diff.advanced,
-      .card-diff.expert,
-      .card-diff.master,
-      .card-diff.remaster,
-      .card-diff.ultima,
-      .card-diff.worlds-end,
-      .difficulty-badge,
-      .difficulty-badge.diff-basic,
-      .difficulty-badge.diff-advanced,
-      .difficulty-badge.diff-expert,
-      .difficulty-badge.diff-master,
-      .difficulty-badge.diff-remaster,
-      .difficulty-badge.diff-ultima,
-      .difficulty-badge.diff-worlds-end,
-      .type-badge,
-      .type-std,
-      .type-dx,
-      .diff-type,
-      .clear-tag,
-      .fc-tag,
-      .clr-hard,
-      .clr-clear,
-      .clr-absolute,
-      .clr-catastrophy,
-      .clr-brave,
-      .clr-failed,
-      .fc-alljusticecritical,
-      .fc-alljustice,
-      .fc-fullcombo,
-      .fc-fullchain,
-      .fc-fullchain2 {
-        background: #fde4e9;
-        color: #d0687f;
-      }
-      /* 徽章：白底 + 深粉字 */
-      .badge.fc-fc,
-      .badge.fc-fcp,
-      .badge.fc-ap,
-      .badge.fc-app,
-      .badge.fc-alljustice,
-      .badge.fc-alljusticecritical,
-      .badge.fc-fullcombo,
-      .badge.fc-fullchain,
-      .badge.fc-fullchain2,
-      .badge.fs-fs,
-      .badge.fs-fsp,
-      .badge.fs-fsd,
-      .badge.fs-fsdp {
-        background: #fff;
-        color: #e2829a;
-      }
-      /* 评级 / 通关文字：统一深粉 */
-      .rank,
-      .rank-ap-plus,
-      .rank-ap,
-      .rank-sss-plus,
-      .rank-sss,
-      .rank-ss-plus,
-      .rank-ss,
-      .rank-s-plus,
-      .rank-s,
-      .rank-aaa,
-      .rank-aa,
-      .rank-a,
-      .rank-bbb,
-      .rank-bb,
-      .rank-b,
-      .rank-c,
-      .rank-d,
-      .rank-sssp,
-      .rank-ssp,
-      .rank-sp,
-      .value.rank-sssp,
-      .value.rank-ssp,
-      .value.rank-sss,
-      .value.rank-ss,
-      .value.rank-sp,
-      .value.rank-s,
-      .value.rank-bbb,
-      .value.rank-aaa,
-      .value.rank-aa,
-      .value.rank-a,
-      .value.rank-bb,
-      .value.rank-b,
-      .value.rank-c,
-      .value.rank-d,
-      .value.clear-clear,
-      .value.clear-hard,
-      .value.clear-brave,
-      .value.clear-absolute,
-      .value.clear-catastrophy {
-        color: #e2829a;
-      }
-      .value.clear-failed {
-        color: #d0b0bc;
-      }
-
-      /* ===== 文字排版 ===== */
-      body {
-        letter-spacing: 0.02em;
-        line-height: 1.5;
-        font-weight: 500;
-      }
-      .card-title,
-      .song-title,
-      .player-name,
-      .header h1,
-      .cmd-name {
-        letter-spacing: 0.01em;
-        word-spacing: 0.06em;
-      }
-      .card-achievement,
-      .card-score,
-      .score-item .value,
-      .diff-lv-value,
-      .level-value {
-        letter-spacing: 0;
-        font-variant-numeric: tabular-nums;
-        font-feature-settings: "tnum" 1;
-      }
-      .card-dx,
-      .card-level,
-      .card-rating,
-      .card-time,
-      .player-code,
-      .song-info-item .value {
-        letter-spacing: 0.01em;
-        word-spacing: 0.06em;
-      }
-      .rank,
-      .badge,
-      .clear-tag,
-      .fc-tag,
-      .type-badge,
-      .difficulty-badge,
-      .diff-type,
-      .chip,
-      .section-title {
-        letter-spacing: 0.05em;
-        font-weight: 700;
-      }
-      .card-diff {
-        letter-spacing: 0.02em;
-        font-weight: 700;
-      }
-      .card-line,
-      .card-line-info,
-      .song-info-item,
-      .cmd-desc {
-        font-weight: 500;
-      }
-      .footer {
-        letter-spacing: 0.08em;
-      }
+      .jacket, .jacket-placeholder { width: 21%; }
     </style>
   </head>
   <body>
@@ -499,6 +54,7 @@
         <div class="song-meta">
           <div class="title-row">
             <div class="song-title">{{ song.title }}</div>
+            {% if song.is_utage %}<span class="tag-utage">宴</span>{% endif %}
             {% if local_icon_base64 %}
             <img
               class="lxns-icon"
@@ -530,20 +86,16 @@
               <span class="label">BPM</span>
               <span class="value">{{ song.bpm }}</span>
             </div>
-            {% if song.is_utage %}
             <div class="song-info-item">
-              <span class="tag-utage">宴</span>
+              <span class="label">艺术家</span>
+              <span class="value">{{ song.artist }}</span>
             </div>
-            {% endif %} {% if song.map %}
+            {% if song.map %}
             <div class="song-info-item">
               <span class="label">区域</span>
               <span class="value">{{ song.map }}</span>
             </div>
             {% endif %}
-            <div class="song-info-item">
-              <span class="label">艺术家</span>
-              <span class="value">{{ song.artist }}</span>
-            </div>
           </div>
         </div>
       </div>
@@ -561,13 +113,13 @@
       </div>
       <div class="diff-list">
         {% for diff in difficulties %}
-        <div class="diff-row">
+        <div class="diff-row diff-{{ diff.css_class }}">
           <span
             class="diff-type {{ 'type-dx' if diff.type == 'dx' else 'type-std' }} col-type"
             >{{ "DX" if diff.type == "dx" else "STD" }}</span
           >
-          <span class="diff-{{ diff.css_class }} col-level"
-            >{{ diff.level }}</span
+          <span class="diff-label col-level"
+            >{{ "ReM" if diff.css_class == "remaster" else diff.name[:3]|title }} {{ diff.level }}</span
           >
           <span class="diff-lv-value col-rating"
             >{% if diff.level_value > 0 %}{{ "%.1f"|format(diff.level_value)
@@ -583,7 +135,7 @@
             <span class="note-slide" title="SLIDE">{{ diff.notes.slide }}</span>
             <span class="note-touch" title="TOUCH">{{ diff.notes.touch }}</span>
             <span class="note-break" title="BREAK">{{ diff.notes.break }}</span>
-            {% else %}—{% endif %}
+            {% else %}<span class="no-notes">—</span>{% endif %}
           </span>
         </div>
         {% endfor %}

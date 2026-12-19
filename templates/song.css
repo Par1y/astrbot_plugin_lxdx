@@ -1,0 +1,318 @@
+.song-header {
+  align-items: center;
+  gap: 3.6vw;
+  padding-bottom: 2.5vw;
+}
+.jacket, .jacket-placeholder {
+  width: 17%;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  transform: rotate(-3deg);
+  padding: 0.65vw;
+  border-radius: 1.1vw;
+  object-fit: cover;
+  background: var(--surface);
+  border: 0.22vw solid var(--ink);
+  box-shadow: var(--shadow);
+}
+.jacket-placeholder {
+  display: grid;
+  place-items: center;
+}
+.jacket-placeholder::before {
+  content: "\266A";
+  display: grid;
+  place-items: center;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  box-shadow: 0 0 0 1.5vw var(--ink), 0 0 0 1.65vw var(--stitch), 0 0 0 2.1vw var(--ink);
+  font-size: 3.5vw;
+  color: var(--pink);
+}
+.song-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1vw;
+}
+.title-row, .score-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2vw;
+  min-width: 0;
+}
+.title-row { justify-content: flex-start; }
+.song-title {
+  font-family: "Reggae One", "Microsoft YaHei", sans-serif;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.lxns-icon, .icon-avatar, .character-avatar {
+  flex-shrink: 0;
+  border-radius: 1.2vw;
+  border: var(--stroke) solid var(--ink);
+  object-fit: cover;
+  background: var(--surface);
+}
+.lxns-icon {
+  width: 5vw;
+  height: 5vw;
+  margin-left: auto;
+}
+.player-info {
+  display: grid;
+  grid-template-columns: minmax(15vw, 1fr) auto;
+  flex-shrink: 0;
+  align-items: center;
+  padding-left: 2.2vw;
+}
+.player-chip, .song-info-item {
+  display: grid;
+  grid-template-columns: 6.4vw minmax(0, 1fr);
+  column-gap: 1.3vw;
+  align-items: center;
+  min-width: 0;
+  padding: 0.65vw 0;
+  text-align: left;
+}
+.player-chip {
+  grid-column: 1;
+  max-width: 25vw;
+  font-size: 2vw;
+}
+.player-chip + .player-chip, .song-info-item:nth-child(n+3) {
+  border-top: 0.12vw dotted var(--line);
+}
+.icon-avatar, .character-avatar {
+  grid-area: 1 / 2 / 3 / 3;
+  margin-left: 1.8vw;
+  width: 7.2vw;
+  height: 7.2vw;
+}
+.label {
+  color: var(--ink-3);
+  font-size: 1.4vw;
+  letter-spacing: 0.04em;
+}
+.song-info-item .label, .player-chip .label {
+  color: var(--pink);
+  font-weight: 700;
+  border-right: 0.12vw solid var(--stitch);
+  line-height: 1.6;
+}
+.value, .diff-designer {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.player-chip .value { font-weight: bold; }
+.tag-utage {
+  color: var(--purple);
+  font-weight: bold;
+  padding: 0.1vw 0.8vw;
+  background: var(--purple-soft);
+  border-radius: 0.6vw;
+  font-size: 1.8vw;
+}
+
+/* Chart details */
+.song-info-section {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  column-gap: 2vw;
+  font-size: 1.8vw;
+}
+.song-info-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+/* Side cutouts for the chart list. */
+.diff-row::before, .diff-row::after {
+  content: "";
+  position: absolute;
+  background: var(--paper);
+  border: var(--stroke) solid var(--ink);
+  width: 0.92vw;
+  height: 1.84vw;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.diff-row::before {
+  left: calc(-1 * var(--stroke));
+  border-left: 0;
+  border-radius: 0 1vw 1vw 0;
+}
+.diff-row::after {
+  right: calc(-1 * var(--stroke));
+  border-right: 0;
+  border-radius: 1vw 0 0 1vw;
+  box-shadow: 0.3vw 0 var(--paper);
+}
+.diff-header, .diff-row {
+  display: grid;
+  grid-template-columns: 10% 13% 9% minmax(0, 1fr) 32%;
+  align-items: center;
+  gap: 1.5%;
+  padding: 0.75vw 2vw;
+  text-align: center;
+}
+.diff-header {
+  border-inline: var(--stroke) solid transparent;
+  color: var(--ink-2);
+  margin-bottom: -1.6vw;
+  font-size: 1.5vw;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+}
+.diff-header .col-designer { color: inherit; }
+.diff-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1.15vw;
+}
+.diff-row {
+  flex: 1;
+  min-height: 5.4vw;
+  font-size: 1.8vw;
+}
+.diff-type, .diff-label {
+  font-size: 1.45vw;
+  padding: 0.25vw 0;
+  border-radius: 999px;
+}
+.diff-type, .type-badge {
+  font-weight: bold;
+  color: var(--purple);
+  letter-spacing: 0.08em;
+}
+.type-dx { color: var(--pink); }
+.col-name.diff-label { font-size: 1.3vw; }
+.col-designer {
+  min-width: 0;
+  color: var(--ink-2);
+}
+.level-value { font-weight: bold; }
+.col-notes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-left: 1vw;
+  border-left: var(--stroke) dashed var(--line);
+  align-items: center;
+  font-size: 1.6vw;
+}
+.col-notes > span {
+  font-variant-numeric: tabular-nums;
+}
+.col-notes .no-notes { grid-column: 1 / -1; }
+.lh { font-size: 1.2vw; }
+
+/* Personal scores */
+.scores-container {
+  flex: 1;
+  display: grid;
+  gap: 1.6vw;
+  grid-auto-rows: minmax(11vw, 1fr);
+}
+.score-card:only-child { max-height: 18vw; }
+.score-card { --stub: 25vw; }
+/* Reserve the value row even when a difficulty has no combo or star badges. */
+.score-card-header, .score-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(3.3vw, auto) minmax(3vw, auto);
+  row-gap: 0.55vw;
+  align-content: center;
+  align-items: center;
+  text-align: left;
+  min-width: 0;
+}
+.score-card-header {
+  padding: 1.4vw 1vw 1.4vw 2vw;
+  border-right: var(--stroke) dashed var(--stitch);
+}
+.head-left, .badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55vw;
+}
+.difficulty-badge {
+  font-size: 1.65vw;
+  padding: 0.4vw 1.15vw;
+}
+.type-badge {
+  font-size: 1.4vw;
+  padding-left: 0.35vw;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5vw;
+  padding: 0 0.85vw;
+  font-size: 1.25vw;
+  font-weight: bold;
+  color: #995112;
+  background: #fff5dc;
+  border: 0.1vw solid #edce94;
+  border-radius: 999px;
+}
+.combo {
+  color: var(--pink);
+  background: #ffe5ee;
+  border-color: #f4b3ca;
+}
+.sync {
+  color: var(--purple);
+  background: var(--purple-soft);
+  border-color: #d9bdeb;
+}
+.score-content {
+  display: grid;
+  grid-template-columns: 1.55fr 0.95fr 1fr 1.35fr 1.45fr;
+  padding: 1.4vw 1.6vw 1.4vw 3.6vw;
+}
+.chu-scores {
+  grid-template-columns: 1.2fr 0.8fr 0.9fr 1.15fr 1.5fr 1.5fr;
+  padding-left: 2vw;
+}
+.score-item .label {
+  font-size: 1.35vw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.score-item .value {
+  max-width: 100%;
+  font-weight: bold;
+  font-size: 1.8vw;
+  line-height: 3vw;
+}
+.score-item.wide .value {
+  display: grid;
+  align-items: center;
+  min-height: 3vw;
+  line-height: 1.5vw;
+  font-size: 1.45vw;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.score-item .grade {
+  font-size: 2vw;
+  color: var(--purple);
+  letter-spacing: 0.035em;
+}
+.grade.rank-sss, .grade.rank-sssp, .grade.rank-sss-plus {
+  color: var(--pink);
+}
+.score-item:first-child .value {
+  font-size: 2.15vw;
+}

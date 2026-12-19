@@ -1,0 +1,45 @@
+body {
+  font-family: "寒蝉半圆体", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.header {
+  align-items: center;
+  justify-content: space-between;
+}
+.header h1 {
+  font-size: 5vw;
+  line-height: 1.25;
+}
+.header p {
+  font-size: 1.8vw;
+  color: var(--ink-3);
+  margin-top: 0.4vw;
+}
+.header-chips {
+  display: flex;
+  gap: 0.8vw;
+  flex-shrink: 0;
+}
+.section, .cmd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vw;
+}
+.cmd {
+  --stub: 42%;
+  font-size: 2vw;
+}
+.cmd-name, .cmd-desc {
+  display: flex;
+  align-items: center;
+  padding: 1.45vw 2.3vw;
+  overflow-wrap: anywhere;
+}
+.cmd-name {
+  font-family: "Fira Code", "Consolas", monospace;
+  color: var(--pink);
+  font-weight: bold;
+  border-right: var(--stroke) dashed var(--stitch);
+}
+.cmd-desc {
+  color: var(--ink-2);
+}
