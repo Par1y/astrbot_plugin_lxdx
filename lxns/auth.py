@@ -7,14 +7,14 @@ PKCE (Proof Key for Code Exchange) 流程：
 4. refresh_token() 定期刷新过期 Token
 """
 
+import base64
 import hashlib
 import os
-import base64
 import time
 import urllib.parse
 from dataclasses import dataclass
 
-from .models import TokenInfo, LxnsError
+from .models import LxnsError, TokenInfo
 
 
 @dataclass

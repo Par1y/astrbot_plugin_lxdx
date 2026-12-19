@@ -4,29 +4,28 @@
 """
 
 import time
-from typing import Callable, Awaitable, Optional
+from collections.abc import Awaitable, Callable
 
 from astrbot.api import logger
 
 from .auth import LxnsAuth
-from .rate_limit import GlobalRateLimiter
 from .models import (
-    TokenInfo,
-    ChuSongInfo,
-    ChuSongDifficulty,
-    ChuScore,
-    ChuPlayerBests,
-    ChuPlayerInfo,
-    ChuSongListResult,
-    ChuAlias,
-    ChuNotes,
-    ChuGenre,
-    ChuVersion,
-    LxnsError,
+    ApiRequestError,
     AuthExpiredError,
     AuthRequiredError,
-    ApiRequestError,
+    ChuGenre,
+    ChuNotes,
+    ChuPlayerBests,
+    ChuPlayerInfo,
+    ChuScore,
+    ChuSongDifficulty,
+    ChuSongInfo,
+    ChuSongListResult,
+    ChuVersion,
+    LxnsError,
+    TokenInfo,
 )
+from .rate_limit import GlobalRateLimiter
 
 CHUNITHM_BASE = "https://maimai.lxns.net"
 
@@ -41,8 +40,8 @@ class ChunithmClient:
         api_key: str = "",
         is_oauth: bool = True,
         debug: bool = False,
-        on_token_refresh: Optional[Callable[[str, TokenInfo], Awaitable[None]]] = None,
-        rate_limiter: Optional[GlobalRateLimiter] = None,
+        on_token_refresh: Callable[[str, TokenInfo], Awaitable[None]] | None = None,
+        rate_limiter: GlobalRateLimiter | None = None,
     ):
         self._auth = auth
         self._redirect_uri = redirect_uri
@@ -233,7 +232,7 @@ class ChunithmClient:
         level_index: int = 0,
         fc: int = 0,
         uid: str = "",
-    ) -> Optional[ChuScore]:
+    ) -> ChuScore | None:
         """获取玩家在特定谱面的最佳成绩。
 
         Args:
@@ -295,7 +294,7 @@ class ChunithmClient:
                 result[sid] = aliases
         return result
 
-    async def get_song(self, song_id: int, uid: str = "") -> Optional[ChuSongInfo]:
+    async def get_song(self, song_id: int, uid: str = "") -> ChuSongInfo | None:
         d = await self._api_get(
             f"{CHUNITHM_BASE}/api/v0/chunithm/song/{song_id}", auth=False
         )

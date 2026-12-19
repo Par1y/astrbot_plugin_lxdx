@@ -1,26 +1,26 @@
 """LXNS API 客户端：Token 管理、HTTP 请求、自动重试、数据解析。httpx 懒加载。"""
 
-from typing import Optional, Callable, Awaitable
 import time
+from collections.abc import Awaitable, Callable
 
 from astrbot.api import logger
 
 from .auth import LxnsAuth
-from .rate_limit import GlobalRateLimiter
 from .models import (
-    PlayerB50,
-    PlayerRecord,
-    PlayerInfo,
-    SongInfo,
-    SongRecord,
-    Score,
-    TokenInfo,
-    UserProfile,
-    LxnsError,
+    ApiRequestError,
     AuthExpiredError,
     AuthRequiredError,
-    ApiRequestError,
+    LxnsError,
+    PlayerB50,
+    PlayerInfo,
+    PlayerRecord,
+    Score,
+    SongInfo,
+    SongRecord,
+    TokenInfo,
+    UserProfile,
 )
+from .rate_limit import GlobalRateLimiter
 
 BASE_URL = "https://maimai.lxns.net"
 
@@ -43,8 +43,8 @@ class LxnsClient:
         api_key: str = "",
         is_oauth: bool = True,
         debug: bool = False,
-        on_token_refresh: Optional[Callable[[str, TokenInfo], Awaitable[None]]] = None,
-        rate_limiter: Optional[GlobalRateLimiter] = None,
+        on_token_refresh: Callable[[str, TokenInfo], Awaitable[None]] | None = None,
+        rate_limiter: GlobalRateLimiter | None = None,
     ):
         """auth: PKCE 授权管理实例；redirect_uri: OAuth 回调地址；api_key: 开发者 Key（可选）；
         is_oauth: 是否为OAuth模式（True=OAuth, False=API Key）；
@@ -316,7 +316,7 @@ class LxnsClient:
         song_type: str = "",
         fc: str = "",
         uid: str = "",
-    ) -> Optional[Score]:
+    ) -> Score | None:
         """获取玩家在特定谱面的最佳成绩。
 
         Args:
@@ -473,4 +473,3 @@ class LxnsClient:
 
     async def close(self) -> None:
         """清理资源（当前无持久连接，预留扩展）。"""
-        pass

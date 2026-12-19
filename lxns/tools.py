@@ -14,23 +14,22 @@
 
 from typing import Any
 
-from pydantic import Field
-from pydantic.dataclasses import dataclass
-
 from astrbot.api import logger
 from astrbot.api.event import AstrMessageEvent
 from astrbot.core.agent.run_context import ContextWrapper
 from astrbot.core.agent.tool import FunctionTool, ToolExecResult
 from astrbot.core.astr_agent_context import AstrAgentContext
+from pydantic import Field
+from pydantic.dataclasses import dataclass
 
 from .models import (
-    LxnsError,
-    AuthExpiredError,
-    DIFFICULTY_NAMES,
-    CHU_DIFFICULTY_NAMES,
-    MAIMAI_DIFF_MAP,
     CHU_DIFF_MAP,
+    CHU_DIFFICULTY_NAMES,
+    DIFFICULTY_NAMES,
     JINJA_OPTIONS,
+    MAIMAI_DIFF_MAP,
+    AuthExpiredError,
+    LxnsError,
 )
 
 
@@ -254,9 +253,7 @@ class MaimaiSongTool(LxdxToolBase):
                 "difficulties": p._maimai._diff_rows(song),
             }
 
-        card = await self._send_card(
-            ev, p._tmpl.get("song_info"), build_card_data
-        )
+        card = await self._send_card(ev, p._tmpl.get("song_info"), build_card_data)
         prefix = "已发送歌曲信息卡片图片。\n" if card else ""
         return prefix + p._maimai._song_text(song)
 
@@ -344,9 +341,7 @@ class MaimaiScoreTool(LxdxToolBase):
                 return "\n".join(lines)
 
             if not st:
-                matching = [
-                    d for d in song.difficulty_details if d["difficulty"] == lv
-                ]
+                matching = [d for d in song.difficulty_details if d["difficulty"] == lv]
                 if not matching:
                     return f"该歌曲没有此难度：{song.title}"
                 st = next(
@@ -426,9 +421,7 @@ class ChunithmBestsTool(LxdxToolBase):
                 "new_bests": p._chunithm._chu_score_rows(bests.new_bests),
             }
 
-        card = await self._send_card(
-            ev, p._tmpl.get("chunithm_b50"), build_card_data
-        )
+        card = await self._send_card(ev, p._tmpl.get("chunithm_b50"), build_card_data)
         prefix = "已发送成绩卡片图片。\n" if card else ""
         return prefix + p._chunithm._chu_bests_text(pi, bests)
 
@@ -543,8 +536,7 @@ class ChunithmSongTool(LxdxToolBase):
                     "id": s.id,
                     "map": s.map,
                 },
-                "jacket_data_uri": await p._am.get_chunithm_jacket_data_uri(s.id)
-                or "",
+                "jacket_data_uri": await p._am.get_chunithm_jacket_data_uri(s.id) or "",
                 "difficulties": p._chunithm._chu_diff_rows(s),
             }
 

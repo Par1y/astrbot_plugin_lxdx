@@ -5,7 +5,6 @@
 """
 
 from dataclasses import dataclass, field
-from typing import Optional
 from enum import IntEnum, StrEnum
 
 JINJA_OPTIONS = {
@@ -72,7 +71,7 @@ class SongInfo:
     is_utage: bool
     map: str = ""
     difficulty_details: list[dict] = field(default_factory=list)
-    image_url: Optional[str] = None
+    image_url: str | None = None
     aliases: list[str] = field(default_factory=list)
     rights: str = ""
 
@@ -105,7 +104,7 @@ class PlayerRecord:
     rate: str = ""
     combo_status: str = ""
     sync_status: str = ""
-    play_time: Optional[str] = None
+    play_time: str | None = None
 
     @property
     def achievement_pct(self) -> float:
@@ -179,9 +178,9 @@ class PlayerInfo:
     class_rank: int
     course_rank: int = 0
     star: int = 0
-    trophy: Optional[dict] = None
-    icon: Optional[dict] = None
-    upload_time: Optional[str] = None
+    trophy: dict | None = None
+    icon: dict | None = None
+    upload_time: str | None = None
 
 
 @dataclass
@@ -189,7 +188,7 @@ class SongRecord:
     """单曲成绩记录列表（含可选歌曲信息，当前未使用）。"""
 
     records: list[PlayerRecord] = field(default_factory=list)
-    song: Optional[SongInfo] = None
+    song: SongInfo | None = None
 
 
 @dataclass
@@ -208,9 +207,9 @@ class Score:
     dx_rating: float = 0.0
     rate: str = ""
     type: str = ""
-    play_time: Optional[str] = None
-    upload_time: Optional[str] = None
-    last_played_time: Optional[str] = None
+    play_time: str | None = None
+    upload_time: str | None = None
+    last_played_time: str | None = None
 
     @property
     def achievement_pct(self) -> float:
@@ -436,7 +435,7 @@ class ChuSongDifficulty:
     level_value: float = 0.0
     note_designer: str = ""
     version: int = 0
-    notes: Optional[ChuNotes] = None
+    notes: ChuNotes | None = None
     origin_id: int = 0
     kanji: str = ""
     star: int = 0
@@ -471,9 +470,9 @@ class ChuScore:
     full_combo: str = ""
     full_chain: str = ""
     rank: str = ""
-    play_time: Optional[str] = None
-    upload_time: Optional[str] = None
-    last_played_time: Optional[str] = None
+    play_time: str | None = None
+    upload_time: str | None = None
+    last_played_time: str | None = None
 
     @property
     def clear_display(self) -> str:
@@ -529,11 +528,11 @@ class ChuPlayerInfo:
     currency: int = 0
     total_currency: int = 0
     total_play_count: int = 0
-    trophy: Optional[dict] = None
-    character: Optional[dict] = None
-    name_plate: Optional[dict] = None
-    map_icon: Optional[dict] = None
-    upload_time: Optional[str] = None
+    trophy: dict | None = None
+    character: dict | None = None
+    name_plate: dict | None = None
+    map_icon: dict | None = None
+    upload_time: str | None = None
 
 
 @dataclass
