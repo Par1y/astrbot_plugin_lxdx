@@ -202,13 +202,16 @@ class MaimaiHandler:
                 fc=fc if not self._p._is_oauth else "",
                 uid=u if self._p._is_oauth else "",
             )
+            best_rows = self._rec_rows(b50.standard)
+            recent_rows = self._rec_rows(b50.dx)
+            await self._fill_jackets(best_rows + recent_rows)
             url = await self._p.render_html(
                 t,
                 {
                     "player_name": pi.name if pi else "",
                     "rating": (b50.standard_total + b50.dx_total) if b50 else 0,
-                    "best": self._rec_rows(b50.standard),
-                    "recent": self._rec_rows(b50.dx),
+                    "best": best_rows,
+                    "recent": recent_rows,
                 },
                 options=JINJA_OPTIONS,
             )
@@ -543,10 +546,23 @@ class MaimaiHandler:
 
     # --- helpers ---
 
+    async def _fill_jackets(self, rows: list[dict]) -> None:
+        """为成绩行填入曲绘 Data URI；获取失败的行保持空字符串以回退占位图。"""
+        try:
+            uris = await self._p._am.get_jacket_data_uris(
+                [r.get("song_id", 0) for r in rows]
+            )
+        except Exception as e:
+            logger.warning(f"[lxdx] maimai jacket fetch failed: {e}")
+            uris = {}
+        for r in rows:
+            r["jacket_uri"] = uris.get(r.get("song_id", 0), "")
+
     @staticmethod
     def _rec_rows(recs: list) -> list:
         return [
             {
+                "song_id": r.song_id if hasattr(r, "song_id") else getattr(r, "id", 0),
                 "title": r.title if hasattr(r, "title") else r.song_name,
                 "difficulty_short": DIFFICULTY_SHORT[r.level_index]
                 if r.level_index < 5

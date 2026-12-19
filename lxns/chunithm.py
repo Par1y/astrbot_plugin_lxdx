@@ -127,6 +127,7 @@ class ChunithmHandler:
                 d_css = ""
             result.append(
                 {
+                    "song_id": r.id,
                     "song_name": r.song_name,
                     "difficulty_short": d_short,
                     "difficulty_css": d_css,
@@ -144,6 +145,18 @@ class ChunithmHandler:
                 }
             )
         return result
+
+    async def _fill_chu_jackets(self, rows: list[dict]) -> None:
+        """为成绩行填入中二节奏曲绘 Data URI；获取失败的行回退占位图。"""
+        try:
+            uris = await self._p._am.get_jacket_data_uris(
+                [r.get("song_id", 0) for r in rows], chunithm=True
+            )
+        except Exception as e:
+            logger.warning(f"[lxdx] Chunithm jacket fetch failed: {e}")
+            uris = {}
+        for r in rows:
+            r["jacket_uri"] = uris.get(r.get("song_id", 0), "")
 
     @staticmethod
     def _chu_diff_rows(song):
@@ -360,6 +373,10 @@ class ChunithmHandler:
             if self._p._debug:
                 logger.info("[lxdx] rendering chunithm_b50")
             character_uri = await self._get_character_uri(pi)
+            best_rows = self._chu_score_rows(bests.bests)
+            selection_rows = self._chu_score_rows(bests.selections)
+            new_rows = self._chu_score_rows(bests.new_bests)
+            await self._fill_chu_jackets(best_rows + selection_rows + new_rows)
             url = await self._p.render_html(
                 t,
                 {
@@ -367,9 +384,9 @@ class ChunithmHandler:
                     "rating": pi.rating,
                     "friend_code": pi.friend_code,
                     "character_uri": character_uri,
-                    "bests": self._chu_score_rows(bests.bests),
-                    "selections": self._chu_score_rows(bests.selections),
-                    "new_bests": self._chu_score_rows(bests.new_bests),
+                    "bests": best_rows,
+                    "selections": selection_rows,
+                    "new_bests": new_rows,
                 },
                 options=JINJA_OPTIONS,
             )
@@ -422,12 +439,14 @@ class ChunithmHandler:
         if t:
             if self._p._debug:
                 logger.info("[lxdx] rendering chunithm_recent")
+            rows = self._chu_score_rows(recents)
+            await self._fill_chu_jackets(rows)
             url = await self._p.render_html(
                 t,
                 {
                     "player_name": pi.name,
                     "friend_code": pi.friend_code,
-                    "recent": self._chu_score_rows(recents),
+                    "recent": rows,
                 },
                 options=JINJA_OPTIONS,
             )

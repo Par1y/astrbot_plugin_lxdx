@@ -134,6 +134,46 @@ class AssetManager:
         path = await self.download_chunithm_jacket(song_id)
         return self.serialize_to_data_uri(Path(path).name) if path else ""
 
+    async def get_jacket_data_uris(
+        self, song_ids, *, chunithm: bool = False, timeout: float = 30.0
+    ) -> dict[int, str]:
+        """批量获取曲绘 Data URI，按歌曲 ID 去重并发下载；失败或超时项返回空字符串。"""
+        ids = list(dict.fromkeys(sid for sid in song_ids if sid))
+        if not ids:
+            return {}
+        fetcher = (
+            self.get_chunithm_jacket_data_uri if chunithm else self.get_jacket_data_uri
+        )
+
+        async def _one(song_id: int) -> str:
+            try:
+                return await fetcher(song_id)
+            except Exception:
+                return ""
+
+        tasks = {asyncio.create_task(_one(sid)): sid for sid in ids}
+        result: dict[int, str] = {sid: "" for sid in ids}
+        try:
+            done, pending = await asyncio.wait(tasks, timeout=timeout)
+        except BaseException:
+            for t in tasks:
+                t.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            raise
+        for t in pending:
+            t.cancel()
+        if pending:
+            await asyncio.gather(*pending, return_exceptions=True)
+            logger.warning(
+                f"[lxdx] batch jacket fetch timed out, skipped {len(pending)} songs"
+            )
+        for t in done:
+            try:
+                result[tasks[t]] = t.result()
+            except Exception:
+                pass
+        return result
+
     async def get_chunithm_character_data_uri(self, character_id: int) -> str:
         """下载并返回中二节奏角色立绘 base64 Data URI。"""
         path = await self.download_chunithm_character(character_id)

@@ -180,11 +180,14 @@ class MaimaiB50Tool(LxdxToolBase):
         name = pi.name if pi else "Unknown"
 
         async def build_card_data() -> dict:
+            best_rows = p._maimai._rec_rows(b50.standard)
+            recent_rows = p._maimai._rec_rows(b50.dx)
+            await p._maimai._fill_jackets(best_rows + recent_rows)
             return {
                 "player_name": name,
                 "rating": rating,
-                "best": p._maimai._rec_rows(b50.standard),
-                "recent": p._maimai._rec_rows(b50.dx),
+                "best": best_rows,
+                "recent": recent_rows,
             }
 
         card = await self._send_card(ev, p._tmpl.get("b50"), build_card_data)
@@ -411,14 +414,18 @@ class ChunithmBestsTool(LxdxToolBase):
             return "查询过程中发生未知错误"
 
         async def build_card_data() -> dict:
+            best_rows = p._chunithm._chu_score_rows(bests.bests)
+            selection_rows = p._chunithm._chu_score_rows(bests.selections)
+            new_rows = p._chunithm._chu_score_rows(bests.new_bests)
+            await p._chunithm._fill_chu_jackets(best_rows + selection_rows + new_rows)
             return {
                 "player_name": pi.name,
                 "rating": pi.rating,
                 "friend_code": pi.friend_code,
                 "character_uri": await p._chunithm._get_character_uri(pi),
-                "bests": p._chunithm._chu_score_rows(bests.bests),
-                "selections": p._chunithm._chu_score_rows(bests.selections),
-                "new_bests": p._chunithm._chu_score_rows(bests.new_bests),
+                "bests": best_rows,
+                "selections": selection_rows,
+                "new_bests": new_rows,
             }
 
         card = await self._send_card(ev, p._tmpl.get("chunithm_b50"), build_card_data)
@@ -470,10 +477,12 @@ class ChunithmRecentTool(LxdxToolBase):
             return "查询过程中发生未知错误"
 
         async def build_card_data() -> dict:
+            rows = p._chunithm._chu_score_rows(recents)
+            await p._chunithm._fill_chu_jackets(rows)
             return {
                 "player_name": pi.name,
                 "friend_code": pi.friend_code,
-                "recent": p._chunithm._chu_score_rows(recents),
+                "recent": rows,
             }
 
         card = await self._send_card(
