@@ -6,7 +6,7 @@
 
 普通的国服舞萌DX查分插件，只是使用落雪接口。
 
-[![Version](https://img.shields.io/badge/version-v0.5.0-blue)](https://github.com/Par1y/astrbot_plugin_lxdx/releases)
+[![Version](https://img.shields.io/badge/version-v0.6.0-blue)](https://github.com/Par1y/astrbot_plugin_lxdx/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-green)](./LICENSE)
 [![AstrBot](https://img.shields.io/badge/AstrBot-%3E%3D4.9.2-6f42c1)](https://github.com/AstrBotDevs/AstrBot)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)](https://www.python.org/)
